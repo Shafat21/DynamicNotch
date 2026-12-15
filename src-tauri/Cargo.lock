@@ -1226,7 +1226,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "dynamic-notch"
-version = "0.2.20"
+version = "0.2.21"
 dependencies = [
  "arboard",
  "chrono",
@@ -1254,7 +1254,9 @@ dependencies = [
  "tauri-plugin-updater",
  "unicode-normalization",
  "ureq 3.5.2",
+ "webview2-com",
  "windows 0.61.3",
+ "windows-core 0.62.2",
 ]
 
 [[package]]

@@ -75,6 +75,7 @@ fn spawn(app: AppHandle) {
                         t.inside = Some(v);
                         let _ = win.set_ignore_cursor_events(!v);
                         let _ = app.emit(evt(label, "hover"), v);
+                        memory_low(&win, !v);
                     }
                     Action::None => {}
                 }
@@ -82,6 +83,19 @@ fn spawn(app: AppHandle) {
                     t.forced = false;
                 }
             }
+        }
+    });
+}
+
+/// WebView2 trims its working set while the pointer is away from the island, and goes back to normal on hover.
+fn memory_low(win: &WebviewWindow, low: bool) {
+    use webview2_com::Microsoft::Web::WebView2::Win32::{ICoreWebView2_19, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL};
+    use windows_core::Interface;
+    let level = if low { COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW } else { COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL };
+    let _ = win.with_webview(move |w| unsafe {
+        // ICoreWebView2_19 needs WebView2 runtime 114+; older runtimes just skip the trim
+        if let Ok(wv) = w.controller().CoreWebView2().and_then(|c| c.cast::<ICoreWebView2_19>()) {
+            let _ = wv.SetMemoryUsageTargetLevel(level);
         }
     });
 }

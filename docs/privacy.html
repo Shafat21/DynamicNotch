@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Dynamic Notch Island</title>
+<meta name="theme-color" content="#03040a">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+  .policy { max-width: 760px; margin: 0 auto; padding: 120px 24px 80px; line-height: 1.65; }
+  .policy h1 { font-size: 40px; margin: 0 0 8px; }
+  .policy h2 { font-size: 22px; margin: 36px 0 8px; }
+  .policy li { margin: 6px 0; }
+  .policy a { color: inherit; }
+</style>
+</head>
+<body>
+<main class="policy">
+  <h1>Privacy policy</h1>
+  <p><small>Dynamic Notch Island · last updated 15 December 2026</small></p>
+
+  <p>Dynamic Notch Island is a desktop app that runs on your computer. It has no accounts and no telemetry,
+  and the developer runs no server that receives your data.</p>
+
+  <h2>What stays on your computer</h2>
+  <ul>
+    <li>Settings, tasks, notes, reminders, launcher apps, shelf entries, dictation history and (only if you turn it on)
+      clipboard history are stored in a local database in <code>%APPDATA%\com.dynamicnotch.app\</code>.</li>
+    <li>API keys you enter (OpenAI, Groq, Spotify) are kept in Windows Credential Manager.</li>
+    <li>Your desktop calendar is read locally and read-only through Windows; nothing from it is sent anywhere.</li>
+    <li>Screenshots you take are saved to the folder you choose and to the Shelf.</li>
+    <li>You can delete the data folder above at any time to erase everything the app stored.</li>
+  </ul>
+
+  <h2>Microphone</h2>
+  <p>The microphone is used only while you dictate (you hold the hotkey or press the mic button) or while you record a call
+  in Notes. With the offline engine, audio is transcribed on your computer. Temporary call recordings are deleted after
+  processing, when you cancel, when the app exits and on the next start.</p>
+
+  <h2>What is sent over the network, and only when</h2>
+  <ul>
+    <li><b>Open-Meteo</b>: the city you set, for weather and city search.</li>
+    <li><b>LRCLIB</b>: artist and title of the playing song, for lyrics.</li>
+    <li><b>Your iCal link</b>, if you add one.</li>
+    <li><b>OpenAI or Groq</b>: your dictated audio, only if you choose cloud dictation and enter your own key.</li>
+    <li><b>Hugging Face</b>: a download request, only when you download an offline dictation model.</li>
+    <li><b>Spotify</b>: only if you connect your Spotify account, to show and control playback.</li>
+    <li><b>Claude Code (Anthropic)</b>, through your own <code>claude</code> login and only if you turn it on: dictated text
+      for clean-up, and call transcripts when you click "Summarise with Claude".</li>
+    <li><b>GitHub</b>: a check for app updates and the roadmap page.</li>
+  </ul>
+  <p>Each of these services handles that data under its own privacy policy.</p>
+
+  <h2>Coding agents</h2>
+  <p>Connecting a coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot CLI) edits only that agent's config file
+  on your computer, after you confirm, and backs it up first. Agent status and prompts travel over a local connection
+  on your computer, protected by a random token.</p>
+
+  <h2>Children</h2>
+  <p>The app does not knowingly collect personal information from anyone, including children.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or requests: open an issue at
+  <a href="https://github.com/Shafat21/DynamicNotch/issues">github.com/Shafat21/DynamicNotch/issues</a>.</p>
+  <p><a href="./">← Back to Dynamic Notch Island</a></p>
+</main>
+</body>
+</html>

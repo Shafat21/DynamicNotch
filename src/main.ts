@@ -1112,6 +1112,17 @@ async function boot(): Promise<void> {
       showToast({ icon: e.payload.kind === "audio" ? "headphones" : e.payload.kind === "input" ? "keyboard" : e.payload.kind === "phone" ? "phone" : "bluetooth", title: e.payload.name, text: "Connected" }),
     ),
     listen("shelf", () => cmpShelf === "files" && compact.refresh("shelf")), // a file dropped on the compact notch
+    listen(`open-shelf${sfx}`, () => {
+      // tray → Custom Drop: open the Shelf so files can be dropped on it (primary island only)
+      if (ui.hidden || ui.state === "notify" || ui.state === "prompt" || ui.state === "reminder") return;
+      if (!visibleTabs().includes("shelf")) return showEvent("Shelf", "Turn on the Shelf tab in Settings", 3000);
+      ui.tab = "shelf";
+      if (look().view === "compact") compact.select("shelf");
+      if (ui.state === "hover") openTab("shelf");
+      else setState("hover");
+      clearTimeout(revertTimer);
+      if (!ui.hovering && !ui.pinned) revertTimer = window.setTimeout(() => setState("idle"), 5000); // time to reach it from the tray
+    }),
     listen("clips", () => cmpShelf === "clips" && compact.refresh("shelf")),
     listen<Perf>("perf", (e) => onPerf(e.payload)),
     listen<Media>("media", (e) => onMedia(e.payload)),

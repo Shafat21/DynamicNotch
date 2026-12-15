@@ -58,6 +58,8 @@ pub enum Msg {
     /// Voice note from the island's mic button: start hands-free / finish it.
     PageStart,
     PageStop,
+    /// Tray menu: start hands-free dictation, or finish the running one (pastes like the hotkey).
+    Toggle,
     /// Transcription job finished (final text, after the text pipeline).
     Done(u64, Result<String, String>),
 }
@@ -123,6 +125,15 @@ impl Machine {
         }
         self.phase = Phase::Recording { start: now, locked: true };
         Step::Start
+    }
+
+    /// Tray click: Idle starts hands-free; otherwise acts as a press (finishes a hands-free recording).
+    pub fn toggle(&mut self, now: u64) -> Step {
+        if self.phase == Phase::Idle {
+            self.start_locked(now)
+        } else {
+            self.press(now)
+        }
     }
 
     fn finish(&mut self) -> Step {
@@ -332,6 +343,7 @@ fn run(app: AppHandle, rx: std::sync::mpsc::Receiver<Msg>) {
             Ok(Msg::Release) => m.release(now),
             Ok(Msg::Escape) => m.escape(),
             Ok(Msg::Cancel) => m.cancel(),
+            Ok(Msg::Toggle) => m.toggle(now),
             Ok(Msg::PageStart) => match page_start(&mut m, now) {
                 Ok(step) => {
                     page_next = true;
@@ -450,6 +462,16 @@ pub fn spawn(app: AppHandle) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn toggle_starts_hands_free_then_finishes() {
+        let mut m = Machine::default();
+        assert_eq!(m.toggle(1_000), Step::Start);
+        assert_eq!(m.phase, Phase::Recording { start: 1_000, locked: true });
+        assert_eq!(m.release(1_100), Step::None); // a stray hotkey release doesn't end it
+        assert_eq!(m.toggle(5_000), Step::Transcribe(1));
+        assert_eq!(m.toggle(5_100), Step::None); // busy transcribing
+    }
 
     #[test]
     fn hold_then_release_transcribes() {

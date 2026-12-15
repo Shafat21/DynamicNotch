@@ -1,9 +1,9 @@
-//! Right-click menu (native popup). Item ids: "settings", "agent:<id>", "quit".
+//! Right-click menu (native popup). Item ids: "settings", "agent:<id>", "quit"; tray adds "screenshot", "dictation", "shelf".
 //! Display, size, fullscreen, autostart and location moved to the Settings window (spec §22.4).
 
 use crate::{bridge, commands, emit_settings};
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
-use tauri::{AppHandle, WebviewWindow, Wry};
+use tauri::{AppHandle, Emitter, WebviewWindow, Wry};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
@@ -26,13 +26,17 @@ pub fn build(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     )
 }
 
-/// Icon in the taskbar's notification area (the ^ tray): left click opens Settings, right click Settings / Quit.
+/// Icon in the taskbar's notification area (the ^ tray): left click opens Settings, right click the menu below.
 /// Its menu items go through `handle` like the island's right-click menu (lib.rs `on_menu_event`).
 pub fn tray(app: &AppHandle) -> tauri::Result<()> {
     use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
     let menu = Menu::with_items(
         app,
         &[
+            &MenuItem::with_id(app, "screenshot", "Take Screenshot", true, None::<&str>)?,
+            &MenuItem::with_id(app, "dictation", "Start / Stop Dictation", true, None::<&str>)?,
+            &MenuItem::with_id(app, "shelf", "Custom Drop", true, None::<&str>)?,
+            &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, "settings", "Settings…", true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, "quit", "Quit Dynamic Notch", true, None::<&str>)?,
@@ -77,6 +81,21 @@ pub fn handle(app: &AppHandle, id: &str) {
                 });
                 Ok(())
             }
+            "screenshot" => {
+                let app = app.clone();
+                // off the menu thread: start() builds a window
+                std::thread::spawn(move || {
+                    if let Err(e) = crate::capture::start(&app) {
+                        eprintln!("screenshot: {e}");
+                    }
+                });
+                Ok(())
+            }
+            "dictation" => {
+                crate::dictation::send(crate::dictation::Msg::Toggle);
+                Ok(())
+            }
+            "shelf" => app.emit("open-shelf", ()).map_err(|e| e.to_string()),
             "quit" => {
                 app.exit(0);
                 Ok(())

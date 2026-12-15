@@ -1,6 +1,6 @@
 [package]
 name = "dynamic-notch"
-version = "0.2.20"
+version = "0.2.21"
 description = "Dynamic Island for Windows, written in Rust (Tauri 2 + SQLite)"
 edition = "2021"
 publish = false
@@ -42,6 +42,9 @@ tauri-plugin-updater = "2"
 drag = "2.1" # native drag-out of shelf files
 hidapi = { version = "2.6", default-features = false, features = ["windows-native"] } # wired / wireless peripherals and their battery
 keyring = { version = "3", features = ["windows-native"] }
+# WebView2 memory target (trim while the island is idle); same versions wry already pulls in
+webview2-com = "0.39"
+windows-core = "0.62"
 windows = { version = "0.61", features = [
   "Foundation",
   "Foundation_Collections",
