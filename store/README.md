@@ -7,8 +7,8 @@ and autostart and the updater would need rewriting.
 | File | What it is |
 |---|---|
 | `listing.md` | Every Partner Center field: listing text, package, age ratings, certification notes |
-| `cowork-prompt.md` | Prompt for Claude Cowork to fill the submission in Partner Center |
-| `images/` | 8 screenshots (1920×1080), box art (1080×1080), poster (720×1080) |
+| `cowork-prompt.md` | Prompt for Claude Cowork (local only, not in git) |
+| `images/` | Run `make-images.ps1` to create: 8 screenshots, box art, poster (not in git) |
 | `make-images.ps1` | Rebuilds `images/` from `docs/screenshots/` |
 | `../src-tauri/tauri.microsoftstore.conf.json` | Store build: WebView2 offline installer inside (the Store needs an offline installer) |
 | `../docs/privacy.html` | Privacy policy, live at https://shafat21.github.io/DynamicNotch/privacy.html once pushed |
