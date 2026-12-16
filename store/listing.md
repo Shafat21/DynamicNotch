@@ -30,9 +30,13 @@ A new release needs a new URL (new version in the path); never replace the file 
 
 ## System requirements (Properties)
 
-- OS: Windows 10 or Windows 11, 64-bit
-- Microphone: optional (voice dictation)
-- Internet: optional (weather, lyrics, cloud dictation, updates)
+Partner Center has only a hardware grid here (no OS or Internet fields):
+
+- Minimum: **Mouse** (the island opens on hover; a touchpad counts)
+- Recommended: **Microphone** (voice dictation only)
+- Everything else blank (Memory, DirectX, GPU memory, Processor, Graphics)
+
+Notes for certification (below) go on the Properties page for EXE apps. Contact details: blank (support URL covers it).
 
 ## Store listing: English (United States)
 
