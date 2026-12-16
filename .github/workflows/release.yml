@@ -67,7 +67,7 @@ jobs:
 
       - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }} # RELEASE_TOKEN: a PAT, when the built-in token may not create releases
           # signs the update files (in-app updater). Key made with `npx tauri signer generate --ci`: no password.
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
@@ -90,7 +90,7 @@ jobs:
     permissions:
       contents: write
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
       TAG: ${{ github.ref_name }}
     steps:
       - name: Rewrite latest.json
