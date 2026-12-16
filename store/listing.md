@@ -36,6 +36,12 @@ Partner Center has only a hardware grid here (no OS or Internet fields):
 - Recommended: **Microphone** (voice dictation only)
 - Everything else blank (Memory, DirectX, GPU memory, Processor, Graphics)
 
+Store listing page → **Additional system requirements**:
+- Minimum: `Windows 10 or Windows 11 (64-bit)`
+- Recommended: `Microphone for voice dictation. Internet connection for weather, lyrics, cloud dictation and updates.`
+
+Availability: tick "Distribute to new regions as they become available".
+
 Notes for certification (below) go on the Properties page for EXE apps. Contact details: blank (support URL covers it).
 
 ## Store listing: English (United States)
