@@ -65,7 +65,7 @@ jobs:
             echo "TAURI_SIGNING_PRIVATE_KEY=$(printf %s "$KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
           fi
 
-      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }} # RELEASE_TOKEN: a PAT, when the built-in token may not create releases
           # signs the update files (in-app updater). Key made with `npx tauri signer generate --ci`: no password.
